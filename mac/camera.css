@@ -1,0 +1,153 @@
+/* 收齐 Mac · the portable page remains unchanged. */
+#sheetEntry { flex-wrap:wrap; justify-content:flex-end; max-width:100% }
+#sheetEntry #photoPick {
+  font-size:.84rem; margin-left:10px; padding:3px 0 3px 12px; min-height:32px;
+  position:relative; white-space:nowrap
+}
+#photoPick::before {
+  content:""; position:absolute; inset:9px auto 9px 0;
+  border-left:1px solid var(--border)
+}
+#photoDialog {
+  width:min(1100px,calc(100vw - 36px)); height:min(792px,calc(100vh - 44px));
+  height:min(792px,calc(100dvh - 44px)); max-height:calc(100dvh - 24px);
+  padding:18px clamp(17px,2vw,28px) 20px; overflow:auto;
+  border-radius:18px; border-color:#514d63; color:var(--fg); background:var(--panel);
+  box-shadow:0 34px 110px #000b
+}
+#photoDialog[open] { display:flex; flex-direction:column; gap:10px }
+#photoDialog::backdrop { background:#090910c4; backdrop-filter:blur(5px) }
+#photoDialog>* { margin:0; min-width:0; flex:none }
+#photoDialog .photoHead,#photoDialog .photoBar,#photoDialog .photoFoot,
+#photoDialog .photoNumber,#photoDialog .photoReviewedLabel {
+  display:flex; align-items:center; gap:10px
+}
+#photoDialog .photoHead { flex-wrap:wrap; gap:5px 15px }
+#photoDialog .photoHead h2 { font-family:var(--serif); font-size:1.46rem; font-weight:650 }
+#photoDialog .photoHead .photoLocal {
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--green); font-size:.84rem
+}
+#photoDialog .photoLocal::before {
+  content:""; width:6px; height:6px; background:var(--green); border-radius:50%
+}
+#photoDismiss { margin-left:auto; padding:0; min-height:39px; width:39px }
+#photoDialog #photoHint {
+  font-size:.92rem; color:var(--sub); padding-bottom:10px; border-bottom:1px solid var(--border)
+}
+#photoDialog .photoSplit {
+  display:grid; flex:1 1 auto; grid-template-columns:minmax(0,1fr) minmax(366px,1.06fr);
+  gap:clamp(16px,2vw,28px); min-height:248px
+}
+#photoDialog .photoSide {
+  min-width:0; min-height:0; display:flex; flex-direction:column; gap:7px
+}
+#photoDialog .photoBar {
+  color:var(--sub); font-size:.88rem; gap:10px; flex:none; min-height:38px
+}
+#photoDialog .photoBar button { min-height:35px; font-size:.87rem; white-space:nowrap }
+#photoPosition,#photoStatus { margin-right:auto; font-variant-numeric:tabular-nums }
+#photoDialog #photoZoom {
+  min-height:32px; max-width:116px; width:100%; padding:0; border:0; accent-color:var(--lav);
+  cursor:pointer; flex:1 1 60px; background:none
+}
+#photoPercent {
+  color:var(--lav); font: .83rem/1.4 "SF Mono",Menlo,monospace; width:4.5ch; text-align:right
+}
+#photoViewport {
+  flex:1; min-height:0; min-width:0; overflow:auto; overscroll-behavior:contain;
+  scrollbar-color:#716883 #16161d; border:1px solid #494759; border-radius:10px;
+  background:radial-gradient(ellipse at 50% 120%,#283640,transparent 86%),#13131a
+}
+#photoViewport:focus-visible { outline-offset:1px }
+#photoPaper { position:relative; width:100%; min-width:100%; line-height:0; cursor:zoom-in }
+#photoImage { display:block; width:100%; max-width:none; height:auto; user-select:none; -webkit-user-drag:none }
+#photoPaper[data-zoomed="true"] { cursor:zoom-out }
+#photoHighlight {
+  position:absolute; z-index:1; left:0; right:0; min-height:2px; pointer-events:none;
+  background:rgba(255,195,61,.21); outline:1.5px solid #d68b28;
+  box-shadow:inset 4px 0 #f3a431,inset -4px 0 #f3a431
+}
+#photoDialog #photoOriginal {
+  font-size:.88rem; color:var(--fg); line-height:1.55; min-height:1.55em;
+  max-height:4.6em; overflow:auto; white-space:pre-wrap; unicode-bidi:plaintext
+}
+#photoDialog .photoGuide,#photoDialog #photoWarnings {
+  color:var(--muted); font-size:.83rem; line-height:1.6
+}
+#photoDialog #photoWarnings[data-alert="true"],#photoDialog #photoError { color:var(--gold) }
+#photoDialog .photoLabels,#photoDialog .photoRow {
+  display:grid; grid-template-columns:52px minmax(0,1.05fr) minmax(0,1fr);
+  align-items:center; gap:4px 9px; padding:6px 9px
+}
+#photoDialog .photoLabels {
+  font-size:.82rem; color:var(--muted); line-height:1.35; padding-block:0
+}
+#photoRows {
+  min-height:0; overflow:auto; flex:1 1 auto; overscroll-behavior:contain; scrollbar-color:#716883 #16161d;
+  border:1px solid var(--border); border-radius:10px; background:#14141b
+}
+#photoRows:empty::before {
+  display:block; color:var(--muted); padding:24px 16px; font-size:.92rem; content:"照片中没有可用文字。请先补一行。"
+}
+#photoRows .photoRow {
+  background:transparent; border-bottom:1px solid #31303c; cursor:pointer; position:relative
+}
+#photoRows .photoRow:last-child { border-bottom:0 }
+#photoRows .photoRow[aria-current="true"] {
+  background:#302b40; box-shadow:inset 3px 0 var(--lav)
+}
+#photoRows .photoRow[aria-current="true"] .photoNumber { color:#f9e0ac }
+#photoDialog .photoNumber {
+  font-size:.85rem; color:var(--muted); gap:6px; font-variant-numeric:tabular-nums; cursor:pointer;
+  min-height:36px
+}
+#photoDialog input[type=checkbox] { flex:none; width:17px; height:17px; accent-color:var(--lav) }
+#photoDialog .photoRow input[type=text] {
+  width:100%; min-height:36px; padding:5px 9px; border-color:#494555; border-radius:7px;
+  font-size:.94rem; background:#191923; color:var(--fg); line-height:1.45
+}
+#photoDialog .photoRow input:disabled { opacity:.54 }
+#photoDialog .photoRow input:focus-visible {
+  outline:2px solid var(--lav); outline-offset:1px; background:#17141e
+}
+#photoDialog .photoMessage {
+  grid-column:2/-1; font-size:.82rem; line-height:1.5; color:var(--gold); unicode-bidi:plaintext
+}
+#photoDialog [data-state=bad] .photoMessage { color:var(--pink,#f5aca3) }
+#photoDialog [data-state=bad] input[type=text] { border-color:#9e676a }
+#photoDialog [data-state=skip] .photoMessage { color:var(--muted) }
+#photoDialog .photoFoot {
+  flex-wrap:wrap; justify-content:flex-end; border-top:1px solid var(--border); padding-top:14px
+}
+#photoDialog .photoReviewedLabel {
+  font-size:.93rem; gap:8px; margin-right:auto; color:var(--fg); min-height:40px
+}
+#photoDialog #photoReviewed:disabled + span { color:var(--muted) }
+#photoDialog #photoConfirm { min-width:9em }
+#photoDialog button:disabled { opacity:.48 }
+@media(max-width:840px),(max-height:600px) {
+  #photoDialog { padding:11px 15px; height:calc(100dvh - 24px); width:calc(100vw - 24px) }
+  #photoDialog[open] { gap:7px }
+  #photoDialog .photoSplit { gap:13px; grid-template-columns:minmax(0,.92fr) minmax(324px,1.07fr) }
+  #photoDialog .photoHead h2 { font-size:1.25rem }
+  #photoDialog .photoLabels,#photoDialog .photoRow { padding-inline:7px; column-gap:6px }
+  #photoDialog .photoFoot { padding-top:9px }
+  #photoDialog .photoBar { gap:6px; font-size:.84rem }
+  #photoDialog .photoGuide { display:none }
+}
+@media(max-width:650px) {
+  #photoDialog { width:calc(100vw - 16px); max-height:calc(100dvh - 16px); height:auto; padding:11px }
+  #photoDialog .photoSplit { display:flex; flex-direction:column; min-height:0; flex:none; gap:5px }
+  #photoDialog .photoHead .photoLocal { display:none }
+  #photoDialog #photoHint { font-size:.85rem }
+  #photoDialog .photoBar { min-height:34px }
+  #photoDialog #photoViewport { height:clamp(138px,26vh,298px); flex:none }
+  #photoDialog #photoRows { height:clamp(175px,31vh,320px); flex:none; min-height:172px }
+  #photoDialog #photoOriginal { max-height:3.2em; font-size:.82rem }
+  #photoDialog .photoFoot { gap:5px 10px }
+  #photoDialog .photoReviewedLabel { flex-basis:100%; font-size:.88rem }
+  #photoDialog .photoBar button { font-size:.82rem }
+  #photoDialog .photoRow input[type=text] { font-size:1rem; padding-inline:5px }
+  #photoDialog .photoLabels,#photoDialog .photoRow { grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) }
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>收齐 · 名单与文件核对</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="folderIcon" viewBox="0 0 32 32"><path d="M3 10V7q0-2 2-2h8l3 4h11q2 0 2 2v3M3 11v14q0 2 2 2h21q2 0 2-2l2-10q0-2-2-2H5q-2 0-2 2"/><path d="M12 20h8m-4-4v8"/></symbol>
+  <symbol id="undoIcon" viewBox="0 0 24 24"><path d="M4 10l6-6M4 10l6 6M5 10h9q6 0 6 5t-5 5"/></symbol>
+  <symbol id="groupIcon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M15 5a3 3 0 0 1 0 6m2 3q5 1 5 6"/></symbol>
+  <symbol id="filesIcon" viewBox="0 0 24 24"><path d="M9 3h8l4 4v12H9zM16 3v5h5M5 6H3v16h13M12 12h6m-6 3h4"/></symbol>
+  <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="7" width="13" height="15" rx="2"/><path d="M15 4V3q0-1-2-1H5Q3 2 3 4v11q0 2 2 2"/></symbol>
+  <symbol id="lockIcon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+  <symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></symbol>
+</defs>
+</svg>
+<main>
+  <header class="hero">
+    <svg viewBox="0 0 800 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="painting" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="night" x2="0" y2="1"><stop stop-color="#25233f"/><stop offset=".55" stop-color="#9688ac"/><stop offset=".63" stop-color="#b2a7be"/><stop offset="1" stop-color="#2d434e"/></linearGradient>
+        <radialGradient id="light"><stop stop-color="#f9e1ad" stop-opacity=".65"/><stop offset="1" stop-color="#f8d2af" stop-opacity="0"/></radialGradient>
+        <linearGradient id="water" x2="0" y2="1"><stop stop-color="#717a99"/><stop offset="1" stop-color="#273345"/></linearGradient>
+      </defs>
+      <rect width="800" height="180" fill="url(#night)"/>
+      <g fill="none" stroke-linecap="round"><!--SKY--></g>
+      <circle cx="510" cy="46" r="59" fill="url(#light)"/>
+      <circle cx="510" cy="46" r="18" fill="#f9dfa9"/>
+      <path d="M494 43q8-14 21-10M500 58q7 6 17 1" stroke="#fff1c8" stroke-width="3" fill="none"/>
+      <path d="M0 68Q130 81 184 50L251 79Q285 61 311 64L370 84 408 75 459 92 494 82 537 89 620 61 655 72 702 40 800 75V121H0" fill="#696a91"/>
+      <path d="M0 72L149 58 216 67 285 45 318 69 345 63 386 92 412 86 457 102 521 111H0Z" fill="#4e567b"/>
+      <path d="M265 61l19-15 28 19 4 7-30-18-25 16M333 74l13-10 22 18-19-10-5 5M397 94l15-7 21 10-23-5" fill="#9999b6" opacity=".58"/>
+      <path d="M0 75Q131 38 204 67L258 89 279 80 360 101 423 104 467 114H0M528 112L565 95 608 93 653 74 704 85 757 39 800 62V116Z" fill="#36435d"/>
+      <path d="M607 94l45-18 33 12-35-4-12 9M709 83l48-41 15 10-21-1-13 18-9 3" fill="#717e9b"/>
+      <path d="M542 114Q596 112 630 98L661 93 691 71 728 61 772 23 800 20V114" fill="#283649"/>
+      <rect y="113" width="800" height="67" fill="url(#water)"/>
+      <path d="M637 115Q718 99 800 76V180H704L731 158 658 148 692 134M190 113L418 118 328 124 377 131 264 146 311 157 155 178" fill="#374056" opacity=".7"/>
+      <g stroke-linecap="round" fill="none"><!--LAKE--></g>
+      <g fill="#202d40">
+        <path d="M0 180V100Q114 66 202 93Q260 120 353 118L379 126 245 135 303 146 237 180M800 180H605L628 165 688 159 724 140 800 104"/>
+        <path d="M715 156l10-21-8 2 9-16-6 2 9-16-4 1 8-22 7 22-4-1 7 18-5-2 9 17-6-2 7 19M663 169l10-23-6 1 8-20-4 2 8-25 6 22-3-1 8 20-5-1 10 21"/>
+      </g>
+      <path d="M406 147q27-5 53-1M393 155q21-1 30 0M594 129h37M581 136h11M695 160l30-12" stroke="#bab3cd" opacity=".52" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="intro">
+      <div class="heading"><h1>收齐</h1><span>收件核对</span></div>
+      <p>名单和文件对一遍，看看谁还没交。</p>
+      <p class="privacy"><svg class="icon"><use href="#lockIcon"/></svg>只在本机核对，刷新后清空</p>
+    </div>
+    <div class="actions">
+      <button id="sample" class="ghost">试用示例</button>
+      <button id="undo" class="ghost" hidden><svg class="icon"><use href="#undoIcon"/></svg>撤销</button>
+      <button id="clear" class="ghost" hidden>清空</button>
+    </div>
+  </header>
+  <noscript>收齐需要 JavaScript 才能在本机核对名单与文件。</noscript>
+  <div id="demo" class="warning" hidden><span>正在试用示例。导入真实名单或文件会先清掉示例。</span><button id="leave" class="text">开始自己的批次</button></div>
+  <section class="intake" aria-label="要核对的名单和文件">
+    <article>
+      <div class="line">
+        <h2><svg class="icon"><use href="#groupIcon"/></svg><label for="roster">名单</label><span class="count" id="peopleCount"></span></h2>
+        <span id="sheetEntry"></span>
+      </div>
+      <textarea id="roster" aria-label="粘贴名单，每行一人，可选编号" placeholder="粘贴一列姓名，或从表格复制两列&#10;&#10;001    陈小雨&#10;002    林舟" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+      <div class="roster-note"><span>每行一人，学号或工号可省略。</span><button class="text" id="editRoster" hidden>替换名单</button></div>
+    </article>
+    <article>
+      <div class="line">
+        <h2><svg class="icon"><use href="#filesIcon"/></svg>文件<span class="count" id="fileCount" role="status"></span></h2>
+        <div class="links"><button id="zip" class="text" aria-haspopup="dialog">选 ZIP</button><button id="folder" class="text">选文件夹</button><button id="paste" class="text">粘贴文件名</button></div>
+      </div>
+      <input id="zipPicker" type="file" accept=".zip,application/zip" hidden>
+      <input id="picker" type="file" multiple hidden>
+      <input id="folderPicker" type="file" multiple webkitdirectory hidden>
+      <button class="drop" id="drop">
+        <svg class="icon"><use href="#folderIcon"/></svg>
+        <span id="dropTitle">选择文件，或拖到这里</span>
+        <small id="fileHint">支持多选，也可单独拖入一个 ZIP 预览</small>
+      </button>
+      <label class="format">接收格式<input id="allow" type="text" placeholder="不限，可填 pdf docx" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+    </article>
+  </section>
+  <div id="error" class="warning" role="alert" hidden></div>
+  <details id="badRows" class="warning" hidden><summary id="badTitle"></summary><div id="badList"></div></details>
+  <section id="board" class="panel" aria-label="核对结果">
+    <div class="blank" id="empty">
+      <svg viewBox="0 0 112 64" aria-hidden="true">
+        <circle cx="57" cy="24" r="15" fill="#edcca0"/>
+        <path d="M6 43L28 24 37 32 46 26 65 40 79 28 106 43M16 48h80M34 53h32M48 58h17" stroke="#b6a3e6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="#1b1b25"/>
+        <path d="M74 48h9M70 53h7M42 48h6" stroke="#a5d9c9" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div><h2 id="emptyTitle">等名单和文件到齐</h2><p id="emptyBody">缺交、重传、同名和格式问题都会列在这里。</p></div>
+    </div>
+    <div id="results" hidden>
+      <div class="summary">
+        <div><h2 id="status"></h2><p class="muted" id="detail"></p></div>
+        <div class="send">
+          <button class="primary" id="copy"><svg class="icon"><use href="#copyIcon"/></svg>复制催交单</button>
+          <button id="customize">选人和预览</button>
+          <button id="export">导出核对表</button>
+        </div>
+      </div>
+      <p id="sharePolicy" class="small"></p>
+      <div id="unmatched" class="warning" hidden><span id="alertInfo"></span><button id="resolve" class="text">核对归属</button></div>
+      <div class="toolbar">
+        <div id="filters" role="group" aria-label="筛选核对结果"></div>
+        <label class="search"><svg class="icon"><use href="#searchIcon"/></svg><input type="search" id="query" placeholder="姓名、编号或文件名" aria-label="搜索姓名、编号或文件名" autocomplete="off"></label>
+      </div>
+      <div id="list"></div>
+      <div class="more"><button class="text" id="more" hidden>显示更多</button></div>
+      <div class="tail" id="tail"></div>
+    </div>
+  </section>
+  <footer><span>只核对归属、文件名和大小，不检查文件内容。粘贴的文件名无法判断空文件。</span><span>不上传 · 不自动发消息</span></footer>
+</main>
+<dialog id="zipDialog" aria-labelledby="zipTitle" aria-describedby="zipPolicy">
+  <div class="zipHead">
+    <h2 id="zipTitle">核对 ZIP 收件</h2>
+    <p id="zipName"></p>
+  </div>
+  <p id="zipPolicy">只读目录和文件头，不解压、不检查正文。按文件名认领，文件夹名不参与匹配。</p>
+  <div id="zipStatus" role="status" aria-live="polite"></div>
+  <p id="zipFacts" hidden></p>
+  <div id="zipError" role="alert" hidden></div>
+  <ol id="zipRows" tabindex="0" aria-label="包内文件预览" hidden></ol>
+  <div id="zipPages" hidden>
+    <button class="text" id="zipPrev">上一页</button>
+    <span id="zipRange" aria-live="polite"></span>
+    <button class="text" id="zipNext">下一页</button>
+  </div>
+  <label id="zipCheck" hidden><input id="zipReviewed" type="checkbox"><span id="zipEncoding"></span></label>
+  <div class="zipFoot">
+    <p id="zipAction"></p>
+    <div><button id="zipCancel" autofocus>取消</button><button class="primary" id="zipConfirm" disabled>确认加入</button></div>
+  </div>
+</dialog>
+<dialog id="pasteDialog" aria-labelledby="pasteTitle">
+  <div class="line"><h2 id="pasteTitle">粘贴文件名</h2><button class="close" data-close="pasteDialog" aria-label="关闭">×</button></div>
+  <p>每行一个。可直接粘贴文件路径，只保留最后的文件名。</p>
+  <textarea id="pasteText" rows="7" placeholder="001 陈小雨.pdf&#10;002 林舟.docx" aria-label="文件名清单" spellcheck="false" autocomplete="off"></textarea>
+  <div class="line"><span id="pasteCount" class="muted"></span><button class="primary" id="acceptNames">加入本批</button></div>
+</dialog>
+<dialog id="assignDialog" aria-labelledby="assignTitle">
+  <div class="line"><h2 id="assignTitle">核对文件归属</h2><button class="close" data-close="assignDialog" aria-label="关闭">×</button></div>
+  <label class="field">文件<select id="fileChoice"></select></label>
+  <p id="fileHelp"></p>
+  <div id="choiceBox">
+    <label class="field">关联给谁<input id="ownerQuery" type="search" placeholder="输入姓名或编号查找" autocomplete="off"></label>
+    <select id="ownerChoice" aria-label="选择名单里的人" size="5"></select>
+  </div>
+  <div class="line"><button id="ignore" class="text">忽略这份</button><button id="auto" class="text">恢复自动</button><button id="link" class="primary">确认关联</button></div>
+  <div id="keepBox" class="warning" hidden><span id="keepNote"></span><button id="keep" class="text">只留这份</button></div>
+</dialog>
+<dialog id="messageDialog" aria-labelledby="messageTitle">
+  <div class="line"><h2 id="messageTitle">催交单</h2><button class="close" data-close="messageDialog" aria-label="关闭">×</button></div>
+  <p>只生成文字，不会发出消息。始终隐去编号和文件名。</p>
+  <div class="checks">
+    <label><input type="checkbox" id="incMissing" checked>缺交</label>
+    <label><input type="checkbox" id="incRepair" checked>需补交</label>
+    <label><input type="checkbox" id="incCheck">待核对</label>
+    <label><input type="checkbox" id="mask" checked>遮住部分姓名</label>
+  </div>
+  <details id="peopleSelection"><summary id="selectionTitle">选择具体人员</summary><div id="recipients"></div></details>
+  <textarea id="preview" rows="7" aria-label="催交单文字预览" readonly spellcheck="false"></textarea>
+  <div class="line"><span id="copyNote" class="muted"></span><button id="copyPreview" class="primary">复制这份</button></div>
+</dialog>
+<dialog id="clearDialog" aria-labelledby="clearTitle">
+  <h2 id="clearTitle">清空本次核对？</h2>
+  <p>名单、文件记录、人工修改和撤销记录会一起清空。原始文件不受影响。</p>
+  <div class="line"><button data-close="clearDialog">取消</button><button id="confirmClear" class="primary">全部清空</button></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
